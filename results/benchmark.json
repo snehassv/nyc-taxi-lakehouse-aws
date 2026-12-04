@@ -1,0 +1,503 @@
+{
+  "run_at": "2026-12-04 17:13",
+  "workgroup": "nyc-taxi",
+  "price_per_tb_usd": 5.0,
+  "benchmark": [
+    {
+      "id": "q1_one_month",
+      "description": "Trips and average fare in one month (Jan 2019)",
+      "tables": {
+        "trips_unpartitioned": {
+          "bytes_scanned": 91393549,
+          "bytes_scanned_all_runs": [
+            91393549,
+            91393549,
+            91393549
+          ],
+          "cost_usd": 0.00041961669921875,
+          "median_engine_ms": 1578,
+          "answer": [
+            [
+              "trips",
+              "avg_fare"
+            ],
+            [
+              "7696080",
+              "12.5295"
+            ]
+          ],
+          "query_id": "83bc8447-5951-472a-9c8a-6f53901b03d3"
+        },
+        "trips_partitioned": {
+          "bytes_scanned": 8118370,
+          "bytes_scanned_all_runs": [
+            8118370,
+            8118370,
+            8118370
+          ],
+          "cost_usd": 4.76837158203125e-05,
+          "median_engine_ms": 877,
+          "answer": [
+            [
+              "trips",
+              "avg_fare"
+            ],
+            [
+              "7696080",
+              "12.5295"
+            ]
+          ],
+          "query_id": "153010aa-4248-48ee-b553-ed8cc99c1cd1"
+        }
+      },
+      "same_answer": true,
+      "scan_reduction_pct": 91.1
+    },
+    {
+      "id": "q2_three_years",
+      "description": "Revenue per month, Jan 2023 to Jan 2025",
+      "tables": {
+        "trips_unpartitioned": {
+          "bytes_scanned": 76902423,
+          "bytes_scanned_all_runs": [
+            76902423,
+            76902423,
+            76902423
+          ],
+          "cost_usd": 0.0003528594970703125,
+          "median_engine_ms": 1575,
+          "answer": [
+            [
+              "month",
+              "trips",
+              "revenue"
+            ],
+            [
+              "2023-01-01 00:00:00.000000",
+              "3066718",
+              "8.286337914E7"
+            ],
+            [
+              "2023-02-01 00:00:00.000000",
+              "10",
+              "313.81"
+            ],
+            [
+              "2023-12-01 00:00:00.000000",
+              "10",
+              "224.62"
+            ],
+            [
+              "2024-01-01 00:00:00.000000",
+              "2964606",
+              "7.94559415E7"
+            ],
+            [
+              "2024-02-01 00:00:00.000000",
+              "3",
+              "90.47"
+            ],
+            [
+              "2024-12-01 00:00:00.000000",
+              "21",
+              "589.17"
+            ],
+            [
+              "2025-01-01 00:00:00.000000",
+              "3475204",
+              "8.90044155E7"
+            ]
+          ],
+          "query_id": "c3d15678-4106-4fe9-8d13-81b7f0a5fc78"
+        },
+        "trips_partitioned": {
+          "bytes_scanned": 51081740,
+          "bytes_scanned_all_runs": [
+            51081740,
+            51081740,
+            51081740
+          ],
+          "cost_usd": 0.00023365020751953125,
+          "median_engine_ms": 1693,
+          "answer": [
+            [
+              "month",
+              "trips",
+              "revenue"
+            ],
+            [
+              "2023-01-01 00:00:00.000000",
+              "3066718",
+              "8.286337914E7"
+            ],
+            [
+              "2023-02-01 00:00:00.000000",
+              "10",
+              "313.81"
+            ],
+            [
+              "2023-12-01 00:00:00.000000",
+              "10",
+              "224.62"
+            ],
+            [
+              "2024-01-01 00:00:00.000000",
+              "2964606",
+              "7.94559415E7"
+            ],
+            [
+              "2024-02-01 00:00:00.000000",
+              "3",
+              "90.47"
+            ],
+            [
+              "2024-12-01 00:00:00.000000",
+              "21",
+              "589.17"
+            ],
+            [
+              "2025-01-01 00:00:00.000000",
+              "3475204",
+              "8.90044155E7"
+            ]
+          ],
+          "query_id": "30236138-4b44-4ae5-93df-ba8a649c0c47"
+        }
+      },
+      "same_answer": true,
+      "scan_reduction_pct": 33.6
+    },
+    {
+      "id": "q3_new_column_2025",
+      "description": "How many Jan 2025 trips paid the new congestion-zone fee",
+      "tables": {
+        "trips_unpartitioned": {
+          "bytes_scanned": 38788909,
+          "bytes_scanned_all_runs": [
+            38788909,
+            38788909,
+            38788909
+          ],
+          "cost_usd": 0.00017642974853515625,
+          "median_engine_ms": 1385,
+          "answer": [
+            [
+              "trips",
+              "paid_cbd_fee"
+            ],
+            [
+              "3475204",
+              "2246494"
+            ]
+          ],
+          "query_id": "8e2e4617-35cc-4387-9d81-6e7f54c5acfc"
+        },
+        "trips_partitioned": {
+          "bytes_scanned": 426466,
+          "bytes_scanned_all_runs": [
+            426466,
+            426466,
+            426466
+          ],
+          "cost_usd": 4.76837158203125e-05,
+          "median_engine_ms": 757,
+          "answer": [
+            [
+              "trips",
+              "paid_cbd_fee"
+            ],
+            [
+              "3475204",
+              "2246494"
+            ]
+          ],
+          "query_id": "d8fc4234-efca-41e8-9917-800f72d1f9e3"
+        }
+      },
+      "same_answer": true,
+      "scan_reduction_pct": 98.9
+    },
+    {
+      "id": "q4_no_time_filter",
+      "description": "Top pickup zones over all years (no time filter: partitioning can't help)",
+      "tables": {
+        "trips_unpartitioned": {
+          "bytes_scanned": 107605407,
+          "bytes_scanned_all_runs": [
+            107605407,
+            107605407,
+            107605407
+          ],
+          "cost_usd": 0.0004911422729492188,
+          "median_engine_ms": 1285,
+          "answer": [
+            [
+              "pulocationid",
+              "trips"
+            ],
+            [
+              "237",
+              "4938925"
+            ],
+            [
+              "161",
+              "4684433"
+            ],
+            [
+              "236",
+              "4650302"
+            ],
+            [
+              "230",
+              "4239411"
+            ],
+            [
+              "162",
+              "4199251"
+            ],
+            [
+              "234",
+              "4036315"
+            ],
+            [
+              "170",
+              "3964579"
+            ],
+            [
+              "186",
+              "3929726"
+            ],
+            [
+              "79",
+              "3865484"
+            ],
+            [
+              "48",
+              "3812414"
+            ]
+          ],
+          "query_id": "6ed6aa35-2fdd-4a8d-bcc2-c3f3a825379b"
+        },
+        "trips_partitioned": {
+          "bytes_scanned": 107650028,
+          "bytes_scanned_all_runs": [
+            107650028,
+            107650028,
+            107650028
+          ],
+          "cost_usd": 0.0004911422729492188,
+          "median_engine_ms": 1282,
+          "answer": [
+            [
+              "pulocationid",
+              "trips"
+            ],
+            [
+              "237",
+              "4938925"
+            ],
+            [
+              "161",
+              "4684433"
+            ],
+            [
+              "236",
+              "4650302"
+            ],
+            [
+              "230",
+              "4239411"
+            ],
+            [
+              "162",
+              "4199251"
+            ],
+            [
+              "234",
+              "4036315"
+            ],
+            [
+              "170",
+              "3964579"
+            ],
+            [
+              "186",
+              "3929726"
+            ],
+            [
+              "79",
+              "3865484"
+            ],
+            [
+              "48",
+              "3812414"
+            ]
+          ],
+          "query_id": "3272b471-fdc7-4ff6-bc66-f9052bea410c"
+        }
+      },
+      "same_answer": true,
+      "scan_reduction_pct": -0.0
+    }
+  ],
+  "tables": {
+    "trips_unpartitioned": {
+      "data_files": 20,
+      "data_bytes": 1668801578,
+      "rows": 124642029,
+      "rows_per_source_file": {
+        "yellow_tripdata_2011-01.parquet": 13464997,
+        "yellow_tripdata_2012-01.parquet": 13058348,
+        "yellow_tripdata_2013-01.parquet": 14776617,
+        "yellow_tripdata_2014-01.parquet": 13782517,
+        "yellow_tripdata_2015-01.parquet": 12741035,
+        "yellow_tripdata_2016-01.parquet": 10905067,
+        "yellow_tripdata_2017-01.parquet": 9710820,
+        "yellow_tripdata_2018-01.parquet": 8760687,
+        "yellow_tripdata_2019-01.parquet": 7696617,
+        "yellow_tripdata_2020-01.parquet": 6405008,
+        "yellow_tripdata_2021-01.parquet": 1369769,
+        "yellow_tripdata_2022-01.parquet": 2463931,
+        "yellow_tripdata_2023-01.parquet": 3066766,
+        "yellow_tripdata_2024-01.parquet": 2964624,
+        "yellow_tripdata_2025-01.parquet": 3475226
+      }
+    },
+    "trips_partitioned": {
+      "data_files": 71,
+      "data_bytes": 1667774400,
+      "rows": 124642029,
+      "rows_per_source_file": {
+        "yellow_tripdata_2011-01.parquet": 13464997,
+        "yellow_tripdata_2012-01.parquet": 13058348,
+        "yellow_tripdata_2013-01.parquet": 14776617,
+        "yellow_tripdata_2014-01.parquet": 13782517,
+        "yellow_tripdata_2015-01.parquet": 12741035,
+        "yellow_tripdata_2016-01.parquet": 10905067,
+        "yellow_tripdata_2017-01.parquet": 9710820,
+        "yellow_tripdata_2018-01.parquet": 8760687,
+        "yellow_tripdata_2019-01.parquet": 7696617,
+        "yellow_tripdata_2020-01.parquet": 6405008,
+        "yellow_tripdata_2021-01.parquet": 1369769,
+        "yellow_tripdata_2022-01.parquet": 2463931,
+        "yellow_tripdata_2023-01.parquet": 3066766,
+        "yellow_tripdata_2024-01.parquet": 2964624,
+        "yellow_tripdata_2025-01.parquet": 3475226
+      }
+    }
+  },
+  "evolution": [
+    [
+      "source_file",
+      "rows",
+      "has_congestion_surcharge",
+      "has_airport_fee",
+      "has_cbd_congestion_fee"
+    ],
+    [
+      "yellow_tripdata_2011-01.parquet",
+      "13464997",
+      "1",
+      "1",
+      "0"
+    ],
+    [
+      "yellow_tripdata_2012-01.parquet",
+      "13058348",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "yellow_tripdata_2013-01.parquet",
+      "14776617",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "yellow_tripdata_2014-01.parquet",
+      "13782517",
+      "2",
+      "0",
+      "0"
+    ],
+    [
+      "yellow_tripdata_2015-01.parquet",
+      "12741035",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "yellow_tripdata_2016-01.parquet",
+      "10905067",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "yellow_tripdata_2017-01.parquet",
+      "9710820",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "yellow_tripdata_2018-01.parquet",
+      "8760687",
+      "12",
+      "12",
+      "0"
+    ],
+    [
+      "yellow_tripdata_2019-01.parquet",
+      "7696617",
+      "2811730",
+      "0",
+      "0"
+    ],
+    [
+      "yellow_tripdata_2020-01.parquet",
+      "6405008",
+      "6339567",
+      "0",
+      "0"
+    ],
+    [
+      "yellow_tripdata_2021-01.parquet",
+      "1369769",
+      "1271417",
+      "5",
+      "0"
+    ],
+    [
+      "yellow_tripdata_2022-01.parquet",
+      "2463931",
+      "2392428",
+      "2392428",
+      "0"
+    ],
+    [
+      "yellow_tripdata_2023-01.parquet",
+      "3066766",
+      "2995023",
+      "2995023",
+      "0"
+    ],
+    [
+      "yellow_tripdata_2024-01.parquet",
+      "2964624",
+      "2824462",
+      "2824462",
+      "0"
+    ],
+    [
+      "yellow_tripdata_2025-01.parquet",
+      "3475226",
+      "2935077",
+      "2935077",
+      "3475226"
+    ]
+  ]
+}

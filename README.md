@@ -6,9 +6,9 @@ NYC's taxi trip files don't keep the same columns from year to year. In the 15 J
 files from 2011 to 2025, `passenger_count` and `RatecodeID` change from `int64` to `double`
 (2019) and back to `int64` (2024); the location and vendor IDs shrink from `int64` to `int32`
 (2024); `airport_fee` becomes `Airport_fee` (2024); fee columns that didn't exist yet are
-stored as empty columns with different types in different years; and `cbd_congestion_fee`
-appears for the first time in 2025. A simple "read all files and load them" job either fails
-or quietly gets columns wrong. This project loads all 15 files into **one** Apache Iceberg
+stored as (almost) empty columns with different types in different years; and
+`cbd_congestion_fee` appears for the first time in 2025. A simple "read all files and load
+them" Spark job fails on these files (see the result below). This project loads all 15 files into **one** Apache Iceberg
 table without losing data, then measures how much partitioning cuts the data (and money)
 each Athena query scans. The full column-by-year table is in
 [`results/raw_schema_diff.md`](results/raw_schema_diff.md).
@@ -63,23 +63,53 @@ The same rows go into two Iceberg tables so they can be compared:
 
 ## Result
 
-> **Pending.** These numbers will be filled in from the first real run
-> (`results/RESULTS.md` and `results/LOAD.md`). Nothing here is estimated.
+Measured in one run on 2026-12-04. All numbers come from the files in [`results/`](results/).
 
-| query | not partitioned | partitioned | less data scanned |
-|---|---:|---:|---:|
-| q1: one month (Jan 2019) | – | – | – |
-| q2: Jan 2023 – Jan 2025 | – | – | – |
-| q3: new 2025 column | – | – | – |
-| q4: no time filter (control) | – | – | – |
+### 1. All 15 years load into one table, with nothing lost
 
-Rows loaded: –. Total AWS cost for the project: –.
+- **124,642,029 rows** loaded. That is exactly the sum of the row counts in the 15 raw files'
+  Parquet footers, and every file matches ([`results/LOAD.md`](results/LOAD.md)).
+- **The naive way fails.** Reading all files in one Spark call stopped both ways we tried
+  (errors from the Glue job log):
+  - with `mergeSchema`: `Failed to merge incompatible data types "BIGINT" and "DOUBLE"`
+  - without it: `Parquet column cannot be converted … column: [airport_fee], physicalType: INT32, logicalType: double`
+- **30 schema actions** made the files fit, for example: `passenger_count` and `ratecodeid`
+  arrive as `double` in 2019–2023 and were checked to be whole numbers before converting to
+  `bigint` (5 files); the IDs arrive as `int` in 2024–2025 and were cast up; `cbd_congestion_fee`
+  was added in 2025 and reads `NULL` for all older rows.
+- The Glue job ran **17.4 minutes** on 2 G.1X workers (0.58 DPU-hours, about **$0.26** at
+  $0.44 per DPU-hour).
+
+### 2. Partitioning cuts the data Athena scans, when the query filters on time
+
+Same 124.6 million rows in both tables; each query ran 3 times per table and both tables returned
+the same answer ([`results/RESULTS.md`](results/RESULTS.md)).
+
+| query | not partitioned | partitioned by month | less data scanned | cost per query |
+|---|---:|---:|---:|---:|
+| q1: one month (Jan 2019) | 87.2 MB | 7.7 MB | **91.1%** | $0.000420 → $0.000048 |
+| q2: Jan 2023 – Jan 2025 | 73.3 MB | 48.7 MB | **33.6%** | $0.000353 → $0.000234 |
+| q3: Jan 2025 trips with the new fee | 37.0 MB | 0.4 MB | **98.9%** | $0.000176 → $0.000048 |
+| q4: no time filter (control) | 102.6 MB | 102.7 MB | 0% | $0.000491 → $0.000491 |
+
+What this shows:
+- Partitioning helps only when the query filters on the partition column. q4 has no time
+  filter, so it scans the same data either way.
+- The cost drops less than the data scanned (q1: 88.6% vs 91.1%) because Athena bills at least
+  10 MB per query.
+- Even without partitions, Athena scans only a small part of the 1,591 MB table, because Parquet
+  lets it read only the needed columns. Partitioning adds skipping by month on top of that.
+- The trade-off: the partitioned table has 71 data files instead of 20.
+
+**Found along the way:** the January 2019 file has 7,696,617 rows, but only 7,696,080 have a
+pickup time in January 2019, so 537 rows carry dates outside the file's month. The fee columns
+also have a few stray values in years before those fees existed (for example 12 rows in 2018).
 
 ## How to run it
 
 You need: an AWS account, the AWS CLI with a profile called `nyc-taxi`,
 Terraform ≥ 1.6, Docker, Python 3.11+. Full step-by-step notes (including
-creating the AWS user) are in [RUNBOOK.md](RUNBOOK.md).
+the AWS login setup) are in [RUNBOOK.md](RUNBOOK.md).
 
 ```bash
 make test          # unit tests, no AWS needed
@@ -101,7 +131,7 @@ delete Athena results after 7 days.
 
 - Load every month, not just January, and add green taxi and for-hire-vehicle trips.
 - Run Iceberg maintenance (`rewrite_data_files`, `expire_snapshots`) and measure the effect of compaction.
-- Add data-quality checks (e.g. pickup dates far outside the file's month) with a quarantine table.
+- Add data-quality checks with a quarantine table, starting with the 537 January 2019 rows whose pickup date falls outside the file's month.
 - Run the DAG on Amazon MWAA or trigger it when TLC publishes a new month.
 
 ## Data
