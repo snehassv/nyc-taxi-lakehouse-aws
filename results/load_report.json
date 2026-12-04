@@ -1,0 +1,688 @@
+{
+  "started_at": "2026-12-04T16:56:09Z",
+  "files": [
+    {
+      "file": "yellow_tripdata_2011-01.parquet",
+      "rows_loaded": 13464997,
+      "raw_columns": {
+        "VendorID": "bigint",
+        "tpep_pickup_datetime": "timestamp_ntz",
+        "tpep_dropoff_datetime": "timestamp_ntz",
+        "passenger_count": "bigint",
+        "trip_distance": "double",
+        "RatecodeID": "bigint",
+        "store_and_fwd_flag": "string",
+        "PULocationID": "bigint",
+        "DOLocationID": "bigint",
+        "payment_type": "bigint",
+        "fare_amount": "double",
+        "extra": "double",
+        "mta_tax": "double",
+        "tip_amount": "double",
+        "tolls_amount": "double",
+        "improvement_surcharge": "double",
+        "total_amount": "double",
+        "congestion_surcharge": "double",
+        "airport_fee": "double"
+      },
+      "empty_columns": [],
+      "changes": [
+        {
+          "column": "*",
+          "action": "create_table",
+          "from_type": null,
+          "to_type": null
+        }
+      ],
+      "seconds": 97.6
+    },
+    {
+      "file": "yellow_tripdata_2012-01.parquet",
+      "rows_loaded": 13058348,
+      "raw_columns": {
+        "VendorID": "bigint",
+        "tpep_pickup_datetime": "timestamp_ntz",
+        "tpep_dropoff_datetime": "timestamp_ntz",
+        "passenger_count": "bigint",
+        "trip_distance": "double",
+        "RatecodeID": "bigint",
+        "store_and_fwd_flag": "string",
+        "PULocationID": "bigint",
+        "DOLocationID": "bigint",
+        "payment_type": "bigint",
+        "fare_amount": "double",
+        "extra": "double",
+        "mta_tax": "double",
+        "tip_amount": "double",
+        "tolls_amount": "double",
+        "improvement_surcharge": "double",
+        "total_amount": "double",
+        "congestion_surcharge": "int",
+        "airport_fee": "int"
+      },
+      "empty_columns": [
+        "congestion_surcharge",
+        "airport_fee"
+      ],
+      "changes": [
+        {
+          "column": "congestion_surcharge",
+          "action": "cast_incoming",
+          "from_type": "void",
+          "to_type": "double"
+        },
+        {
+          "column": "airport_fee",
+          "action": "cast_incoming",
+          "from_type": "void",
+          "to_type": "double"
+        }
+      ],
+      "seconds": 97.2
+    },
+    {
+      "file": "yellow_tripdata_2013-01.parquet",
+      "rows_loaded": 14776617,
+      "raw_columns": {
+        "VendorID": "bigint",
+        "tpep_pickup_datetime": "timestamp_ntz",
+        "tpep_dropoff_datetime": "timestamp_ntz",
+        "passenger_count": "bigint",
+        "trip_distance": "double",
+        "RatecodeID": "bigint",
+        "store_and_fwd_flag": "string",
+        "PULocationID": "bigint",
+        "DOLocationID": "bigint",
+        "payment_type": "bigint",
+        "fare_amount": "double",
+        "extra": "double",
+        "mta_tax": "double",
+        "tip_amount": "double",
+        "tolls_amount": "double",
+        "improvement_surcharge": "double",
+        "total_amount": "double",
+        "congestion_surcharge": "int",
+        "airport_fee": "int"
+      },
+      "empty_columns": [
+        "congestion_surcharge",
+        "airport_fee"
+      ],
+      "changes": [
+        {
+          "column": "congestion_surcharge",
+          "action": "cast_incoming",
+          "from_type": "void",
+          "to_type": "double"
+        },
+        {
+          "column": "airport_fee",
+          "action": "cast_incoming",
+          "from_type": "void",
+          "to_type": "double"
+        }
+      ],
+      "seconds": 107.8
+    },
+    {
+      "file": "yellow_tripdata_2014-01.parquet",
+      "rows_loaded": 13782517,
+      "raw_columns": {
+        "VendorID": "bigint",
+        "tpep_pickup_datetime": "timestamp_ntz",
+        "tpep_dropoff_datetime": "timestamp_ntz",
+        "passenger_count": "bigint",
+        "trip_distance": "double",
+        "RatecodeID": "bigint",
+        "store_and_fwd_flag": "string",
+        "PULocationID": "bigint",
+        "DOLocationID": "bigint",
+        "payment_type": "bigint",
+        "fare_amount": "double",
+        "extra": "double",
+        "mta_tax": "double",
+        "tip_amount": "double",
+        "tolls_amount": "double",
+        "improvement_surcharge": "double",
+        "total_amount": "double",
+        "congestion_surcharge": "double",
+        "airport_fee": "int"
+      },
+      "empty_columns": [
+        "airport_fee"
+      ],
+      "changes": [
+        {
+          "column": "airport_fee",
+          "action": "cast_incoming",
+          "from_type": "void",
+          "to_type": "double"
+        }
+      ],
+      "seconds": 101.2
+    },
+    {
+      "file": "yellow_tripdata_2015-01.parquet",
+      "rows_loaded": 12741035,
+      "raw_columns": {
+        "VendorID": "bigint",
+        "tpep_pickup_datetime": "timestamp_ntz",
+        "tpep_dropoff_datetime": "timestamp_ntz",
+        "passenger_count": "bigint",
+        "trip_distance": "double",
+        "RatecodeID": "bigint",
+        "store_and_fwd_flag": "string",
+        "PULocationID": "bigint",
+        "DOLocationID": "bigint",
+        "payment_type": "bigint",
+        "fare_amount": "double",
+        "extra": "double",
+        "mta_tax": "double",
+        "tip_amount": "double",
+        "tolls_amount": "double",
+        "improvement_surcharge": "double",
+        "total_amount": "double",
+        "congestion_surcharge": "int",
+        "airport_fee": "int"
+      },
+      "empty_columns": [
+        "congestion_surcharge",
+        "airport_fee"
+      ],
+      "changes": [
+        {
+          "column": "congestion_surcharge",
+          "action": "cast_incoming",
+          "from_type": "void",
+          "to_type": "double"
+        },
+        {
+          "column": "airport_fee",
+          "action": "cast_incoming",
+          "from_type": "void",
+          "to_type": "double"
+        }
+      ],
+      "seconds": 95.9
+    },
+    {
+      "file": "yellow_tripdata_2016-01.parquet",
+      "rows_loaded": 10905067,
+      "raw_columns": {
+        "VendorID": "bigint",
+        "tpep_pickup_datetime": "timestamp_ntz",
+        "tpep_dropoff_datetime": "timestamp_ntz",
+        "passenger_count": "bigint",
+        "trip_distance": "double",
+        "RatecodeID": "bigint",
+        "store_and_fwd_flag": "string",
+        "PULocationID": "bigint",
+        "DOLocationID": "bigint",
+        "payment_type": "bigint",
+        "fare_amount": "double",
+        "extra": "double",
+        "mta_tax": "double",
+        "tip_amount": "double",
+        "tolls_amount": "double",
+        "improvement_surcharge": "double",
+        "total_amount": "double",
+        "congestion_surcharge": "int",
+        "airport_fee": "int"
+      },
+      "empty_columns": [
+        "congestion_surcharge",
+        "airport_fee"
+      ],
+      "changes": [
+        {
+          "column": "congestion_surcharge",
+          "action": "cast_incoming",
+          "from_type": "void",
+          "to_type": "double"
+        },
+        {
+          "column": "airport_fee",
+          "action": "cast_incoming",
+          "from_type": "void",
+          "to_type": "double"
+        }
+      ],
+      "seconds": 81.8
+    },
+    {
+      "file": "yellow_tripdata_2017-01.parquet",
+      "rows_loaded": 9710820,
+      "raw_columns": {
+        "VendorID": "bigint",
+        "tpep_pickup_datetime": "timestamp_ntz",
+        "tpep_dropoff_datetime": "timestamp_ntz",
+        "passenger_count": "bigint",
+        "trip_distance": "double",
+        "RatecodeID": "bigint",
+        "store_and_fwd_flag": "string",
+        "PULocationID": "bigint",
+        "DOLocationID": "bigint",
+        "payment_type": "bigint",
+        "fare_amount": "double",
+        "extra": "double",
+        "mta_tax": "double",
+        "tip_amount": "double",
+        "tolls_amount": "double",
+        "improvement_surcharge": "double",
+        "total_amount": "double",
+        "congestion_surcharge": "int",
+        "airport_fee": "int"
+      },
+      "empty_columns": [
+        "congestion_surcharge",
+        "airport_fee"
+      ],
+      "changes": [
+        {
+          "column": "congestion_surcharge",
+          "action": "cast_incoming",
+          "from_type": "void",
+          "to_type": "double"
+        },
+        {
+          "column": "airport_fee",
+          "action": "cast_incoming",
+          "from_type": "void",
+          "to_type": "double"
+        }
+      ],
+      "seconds": 73.3
+    },
+    {
+      "file": "yellow_tripdata_2018-01.parquet",
+      "rows_loaded": 8760687,
+      "raw_columns": {
+        "VendorID": "bigint",
+        "tpep_pickup_datetime": "timestamp_ntz",
+        "tpep_dropoff_datetime": "timestamp_ntz",
+        "passenger_count": "bigint",
+        "trip_distance": "double",
+        "RatecodeID": "bigint",
+        "store_and_fwd_flag": "string",
+        "PULocationID": "bigint",
+        "DOLocationID": "bigint",
+        "payment_type": "bigint",
+        "fare_amount": "double",
+        "extra": "double",
+        "mta_tax": "double",
+        "tip_amount": "double",
+        "tolls_amount": "double",
+        "improvement_surcharge": "double",
+        "total_amount": "double",
+        "congestion_surcharge": "double",
+        "airport_fee": "double"
+      },
+      "empty_columns": [],
+      "changes": [],
+      "seconds": 64.5
+    },
+    {
+      "file": "yellow_tripdata_2019-01.parquet",
+      "rows_loaded": 7696617,
+      "raw_columns": {
+        "VendorID": "bigint",
+        "tpep_pickup_datetime": "timestamp_ntz",
+        "tpep_dropoff_datetime": "timestamp_ntz",
+        "passenger_count": "double",
+        "trip_distance": "double",
+        "RatecodeID": "double",
+        "store_and_fwd_flag": "string",
+        "PULocationID": "bigint",
+        "DOLocationID": "bigint",
+        "payment_type": "bigint",
+        "fare_amount": "double",
+        "extra": "double",
+        "mta_tax": "double",
+        "tip_amount": "double",
+        "tolls_amount": "double",
+        "improvement_surcharge": "double",
+        "total_amount": "double",
+        "congestion_surcharge": "double",
+        "airport_fee": "int"
+      },
+      "empty_columns": [
+        "airport_fee"
+      ],
+      "changes": [
+        {
+          "column": "passenger_count",
+          "action": "cast_if_whole_numbers",
+          "from_type": "double",
+          "to_type": "bigint"
+        },
+        {
+          "column": "ratecodeid",
+          "action": "cast_if_whole_numbers",
+          "from_type": "double",
+          "to_type": "bigint"
+        },
+        {
+          "column": "airport_fee",
+          "action": "cast_incoming",
+          "from_type": "void",
+          "to_type": "double"
+        }
+      ],
+      "seconds": 63.1
+    },
+    {
+      "file": "yellow_tripdata_2020-01.parquet",
+      "rows_loaded": 6405008,
+      "raw_columns": {
+        "VendorID": "bigint",
+        "tpep_pickup_datetime": "timestamp_ntz",
+        "tpep_dropoff_datetime": "timestamp_ntz",
+        "passenger_count": "double",
+        "trip_distance": "double",
+        "RatecodeID": "double",
+        "store_and_fwd_flag": "string",
+        "PULocationID": "bigint",
+        "DOLocationID": "bigint",
+        "payment_type": "bigint",
+        "fare_amount": "double",
+        "extra": "double",
+        "mta_tax": "double",
+        "tip_amount": "double",
+        "tolls_amount": "double",
+        "improvement_surcharge": "double",
+        "total_amount": "double",
+        "congestion_surcharge": "double",
+        "airport_fee": "int"
+      },
+      "empty_columns": [
+        "airport_fee"
+      ],
+      "changes": [
+        {
+          "column": "passenger_count",
+          "action": "cast_if_whole_numbers",
+          "from_type": "double",
+          "to_type": "bigint"
+        },
+        {
+          "column": "ratecodeid",
+          "action": "cast_if_whole_numbers",
+          "from_type": "double",
+          "to_type": "bigint"
+        },
+        {
+          "column": "airport_fee",
+          "action": "cast_incoming",
+          "from_type": "void",
+          "to_type": "double"
+        }
+      ],
+      "seconds": 53.2
+    },
+    {
+      "file": "yellow_tripdata_2021-01.parquet",
+      "rows_loaded": 1369769,
+      "raw_columns": {
+        "VendorID": "bigint",
+        "tpep_pickup_datetime": "timestamp_ntz",
+        "tpep_dropoff_datetime": "timestamp_ntz",
+        "passenger_count": "double",
+        "trip_distance": "double",
+        "RatecodeID": "double",
+        "store_and_fwd_flag": "string",
+        "PULocationID": "bigint",
+        "DOLocationID": "bigint",
+        "payment_type": "bigint",
+        "fare_amount": "double",
+        "extra": "double",
+        "mta_tax": "double",
+        "tip_amount": "double",
+        "tolls_amount": "double",
+        "improvement_surcharge": "double",
+        "total_amount": "double",
+        "congestion_surcharge": "double",
+        "airport_fee": "double"
+      },
+      "empty_columns": [],
+      "changes": [
+        {
+          "column": "passenger_count",
+          "action": "cast_if_whole_numbers",
+          "from_type": "double",
+          "to_type": "bigint"
+        },
+        {
+          "column": "ratecodeid",
+          "action": "cast_if_whole_numbers",
+          "from_type": "double",
+          "to_type": "bigint"
+        }
+      ],
+      "seconds": 15.2
+    },
+    {
+      "file": "yellow_tripdata_2022-01.parquet",
+      "rows_loaded": 2463931,
+      "raw_columns": {
+        "VendorID": "bigint",
+        "tpep_pickup_datetime": "timestamp_ntz",
+        "tpep_dropoff_datetime": "timestamp_ntz",
+        "passenger_count": "double",
+        "trip_distance": "double",
+        "RatecodeID": "double",
+        "store_and_fwd_flag": "string",
+        "PULocationID": "bigint",
+        "DOLocationID": "bigint",
+        "payment_type": "bigint",
+        "fare_amount": "double",
+        "extra": "double",
+        "mta_tax": "double",
+        "tip_amount": "double",
+        "tolls_amount": "double",
+        "improvement_surcharge": "double",
+        "total_amount": "double",
+        "congestion_surcharge": "double",
+        "airport_fee": "double"
+      },
+      "empty_columns": [],
+      "changes": [
+        {
+          "column": "passenger_count",
+          "action": "cast_if_whole_numbers",
+          "from_type": "double",
+          "to_type": "bigint"
+        },
+        {
+          "column": "ratecodeid",
+          "action": "cast_if_whole_numbers",
+          "from_type": "double",
+          "to_type": "bigint"
+        }
+      ],
+      "seconds": 23.4
+    },
+    {
+      "file": "yellow_tripdata_2023-01.parquet",
+      "rows_loaded": 3066766,
+      "raw_columns": {
+        "VendorID": "bigint",
+        "tpep_pickup_datetime": "timestamp_ntz",
+        "tpep_dropoff_datetime": "timestamp_ntz",
+        "passenger_count": "double",
+        "trip_distance": "double",
+        "RatecodeID": "double",
+        "store_and_fwd_flag": "string",
+        "PULocationID": "bigint",
+        "DOLocationID": "bigint",
+        "payment_type": "bigint",
+        "fare_amount": "double",
+        "extra": "double",
+        "mta_tax": "double",
+        "tip_amount": "double",
+        "tolls_amount": "double",
+        "improvement_surcharge": "double",
+        "total_amount": "double",
+        "congestion_surcharge": "double",
+        "airport_fee": "double"
+      },
+      "empty_columns": [],
+      "changes": [
+        {
+          "column": "passenger_count",
+          "action": "cast_if_whole_numbers",
+          "from_type": "double",
+          "to_type": "bigint"
+        },
+        {
+          "column": "ratecodeid",
+          "action": "cast_if_whole_numbers",
+          "from_type": "double",
+          "to_type": "bigint"
+        }
+      ],
+      "seconds": 28.0
+    },
+    {
+      "file": "yellow_tripdata_2024-01.parquet",
+      "rows_loaded": 2964624,
+      "raw_columns": {
+        "VendorID": "int",
+        "tpep_pickup_datetime": "timestamp_ntz",
+        "tpep_dropoff_datetime": "timestamp_ntz",
+        "passenger_count": "bigint",
+        "trip_distance": "double",
+        "RatecodeID": "bigint",
+        "store_and_fwd_flag": "string",
+        "PULocationID": "int",
+        "DOLocationID": "int",
+        "payment_type": "bigint",
+        "fare_amount": "double",
+        "extra": "double",
+        "mta_tax": "double",
+        "tip_amount": "double",
+        "tolls_amount": "double",
+        "improvement_surcharge": "double",
+        "total_amount": "double",
+        "congestion_surcharge": "double",
+        "Airport_fee": "double"
+      },
+      "empty_columns": [],
+      "changes": [
+        {
+          "column": "vendorid",
+          "action": "cast_incoming",
+          "from_type": "int",
+          "to_type": "bigint"
+        },
+        {
+          "column": "pulocationid",
+          "action": "cast_incoming",
+          "from_type": "int",
+          "to_type": "bigint"
+        },
+        {
+          "column": "dolocationid",
+          "action": "cast_incoming",
+          "from_type": "int",
+          "to_type": "bigint"
+        }
+      ],
+      "seconds": 21.9
+    },
+    {
+      "file": "yellow_tripdata_2025-01.parquet",
+      "rows_loaded": 3475226,
+      "raw_columns": {
+        "VendorID": "int",
+        "tpep_pickup_datetime": "timestamp_ntz",
+        "tpep_dropoff_datetime": "timestamp_ntz",
+        "passenger_count": "bigint",
+        "trip_distance": "double",
+        "RatecodeID": "bigint",
+        "store_and_fwd_flag": "string",
+        "PULocationID": "int",
+        "DOLocationID": "int",
+        "payment_type": "bigint",
+        "fare_amount": "double",
+        "extra": "double",
+        "mta_tax": "double",
+        "tip_amount": "double",
+        "tolls_amount": "double",
+        "improvement_surcharge": "double",
+        "total_amount": "double",
+        "congestion_surcharge": "double",
+        "Airport_fee": "double",
+        "cbd_congestion_fee": "double"
+      },
+      "empty_columns": [],
+      "changes": [
+        {
+          "column": "vendorid",
+          "action": "cast_incoming",
+          "from_type": "int",
+          "to_type": "bigint"
+        },
+        {
+          "column": "pulocationid",
+          "action": "cast_incoming",
+          "from_type": "int",
+          "to_type": "bigint"
+        },
+        {
+          "column": "dolocationid",
+          "action": "cast_incoming",
+          "from_type": "int",
+          "to_type": "bigint"
+        },
+        {
+          "column": "cbd_congestion_fee",
+          "action": "add_column",
+          "from_type": null,
+          "to_type": "double"
+        }
+      ],
+      "seconds": 24.5
+    }
+  ],
+  "raw_files": 15,
+  "naive_check": {
+    "merge_schema": {
+      "ok": false,
+      "error": "An error occurred while calling o246.parquet.",
+      "seconds": 34.0
+    },
+    "default_read": {
+      "ok": false,
+      "error": "An error occurred while calling o322.collectToPython.",
+      "seconds": 16.3
+    }
+  },
+  "final_schema": {
+    "vendorid": "bigint",
+    "tpep_pickup_datetime": "timestamp_ntz",
+    "tpep_dropoff_datetime": "timestamp_ntz",
+    "passenger_count": "bigint",
+    "trip_distance": "double",
+    "ratecodeid": "bigint",
+    "store_and_fwd_flag": "string",
+    "pulocationid": "bigint",
+    "dolocationid": "bigint",
+    "payment_type": "bigint",
+    "fare_amount": "double",
+    "extra": "double",
+    "mta_tax": "double",
+    "tip_amount": "double",
+    "tolls_amount": "double",
+    "improvement_surcharge": "double",
+    "total_amount": "double",
+    "congestion_surcharge": "double",
+    "airport_fee": "double",
+    "source_file": "string",
+    "cbd_congestion_fee": "double"
+  },
+  "table_rows": {
+    "unpartitioned": 124642029,
+    "partitioned": 124642029
+  },
+  "finished_at": "2026-12-04T17:12:50Z"
+}
